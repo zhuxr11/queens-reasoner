@@ -1,3 +1,10 @@
+## v0.3.2 (2026-12-15)
+
+### Fix
+
+- **ci**: pin Playwright jobs to Ubuntu 24.04
+- **reasoner**: honor non-contiguous color IDs
+
 ## v0.3.1 (2026-05-18)
 
 ### Fix
