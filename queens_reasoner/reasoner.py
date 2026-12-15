@@ -364,35 +364,38 @@ def update_mask_multi_color(
     mask = mask.copy()
     new_mask = mask.copy()
 
+    color_ids = np.unique(mat)
     orientation = "row"
     updated = True
 
     while orientation is not None and updated:
         updated = False
         unknown_positions = []
-        for color_idx in np.unique(mat):
+        for color_idx in color_ids:
             if np.any((mat == color_idx) & (mask == 1)):
                 unknown_positions.append(np.empty((0, mat.ndim)))
             else:
                 positions = np.argwhere((mat == color_idx) & (mask == -1))
                 unknown_positions.append(positions)
         for orientation, mat_idx, list_idx in iter_min_subset(unknown_positions):
+            selected_colors = color_ids[list(list_idx)]
             outside = -np.ones(shape=mask.shape, dtype=np.int64)
             if orientation == "row":
                 outside[mat_idx, :] = mask[mat_idx, :] * np.isin(
-                    mat[mat_idx, :], list_idx
+                    mat[mat_idx, :], selected_colors
                 )
             elif orientation == "column":
                 outside[:, mat_idx] = mask[:, mat_idx] * np.isin(
-                    mat[:, mat_idx], list_idx
+                    mat[:, mat_idx], selected_colors
                 )
             else:
                 raise ValueError(f"Invalid orientation: {orientation}")
 
             update_nonqueens = (outside != -1) & (mask == -1)
             if np.any(update_nonqueens):
+                color_labels = ", ".join(str(color + 1) for color in selected_colors)
                 logger.info(
-                    f"Color(s) {', '.join([str(x + 1) for x in list_idx])} eliminate "
+                    f"Color(s) {color_labels} eliminate "
                     f"the possibility of queens on all other elements "
                     f"in {orientation}(s) {', '.join([str(x + 1) for x in mat_idx])}"
                 )

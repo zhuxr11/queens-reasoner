@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from queens_reasoner.main import reason_queens_game
 from queens_reasoner.utils import print_queens_solution
@@ -23,3 +24,33 @@ mat = np.array(
 def test_reasoner():
     mask = reason_queens_game(mat=mat)
     print_queens_solution(mat=mat, mask=mask)
+
+
+@pytest.mark.parametrize("scale, offset", [(1, 0), (1, 1), (7, 10)])
+@pytest.mark.parametrize("transpose", [False, True])
+def test_reasoner_is_invariant_to_color_ids(scale, offset, transpose):
+    board = np.array(
+        [
+            [0, 0, 0, 1],
+            [0, 0, 0, 1],
+            [3, 2, 2, 1],
+            [3, 2, 2, 1],
+        ],
+        dtype=np.int64,
+    )
+    # The reasoner leaves eight candidates; the unique solution is among them.
+    expected = np.array(
+        [
+            [0, -1, 0, -1],
+            [0, -1, 0, -1],
+            [-1, 0, -1, 0],
+            [-1, 0, -1, 0],
+        ],
+        dtype=np.int64,
+    )
+    if transpose:
+        board = board.T
+        expected = expected.T
+    np.testing.assert_array_equal(
+        reason_queens_game(mat=scale * board + offset), expected
+    )
