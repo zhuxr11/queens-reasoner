@@ -43,6 +43,8 @@ name = "cz_conventional_commits"
 version_provider = "pep621"
 tag_format = "v$version"
 update_changelog_on_bump = true
+# Include the refreshed lockfile in Commitizen's version commit and tag.
+pre_bump_hooks = ["uv sync", "git add uv.lock"]
 
 [tool.ruff.lint]
 select = ["I", "E", "F", "B", "U"]

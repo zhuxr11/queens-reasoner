@@ -179,11 +179,6 @@ jobs:
           echo "VERSION_TAG=$VERSION_TAG" >> $GITHUB_ENV
           echo "version_tag=$VERSION_TAG" >> $GITHUB_OUTPUT
 
-      - name: Commit bumped version
-        run: |
-          git add .
-          git commit -m "bump version to ${VERSION_TAG}" || echo "No changes to commit"
-
       # Define a personal access token (PAT) as repository secret to push to protected branch (master)
       - name: Push commits and tags
         run: |
