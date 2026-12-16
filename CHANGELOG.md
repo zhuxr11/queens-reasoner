@@ -1,3 +1,10 @@
+## v0.3.3 (2026-12-16)
+
+### Fix
+
+- **ci**: sync lockfile before version commit
+- **deps**: pin compatible Playwright version
+
 ## v0.3.2 (2026-12-15)
 
 ### Fix
